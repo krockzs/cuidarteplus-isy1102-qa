@@ -6,7 +6,7 @@ const raw=JSON.parse(fs.readFileSync(infile,'utf8'));
 const names={
  'T-01':'Autorización de roles','T-02':'Confidencialidad clínica','T-03':'Conservación de ficha',
  'T-04':'Auditoría de modificación real','T-05':'Protección criptográfica','T-06':'Validación de RUT',
- 'T-07':'Rendimiento <= 2 segundos','T-08':'Usabilidad / búsqueda por médico (manual)',
+ 'T-07':'NFR-PERF-1: Rendimiento < 300 ms','T-08':'Usabilidad / búsqueda por médico (manual)',
  'T-09':'Validación de contenido en archivos'
 };
 const byId={};for(const suite of raw.testResults||[]){const m=suite.name.match(/T-0[1-9]/);if(!m)continue;

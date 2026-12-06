@@ -1,0 +1,42 @@
+Requisito|Descripcion|Pruebas asociadas|Alcance o limitacion
+RF-1.1|Autenticacion|T-15;T-24;Selenium|Login y JWT
+RF-1.2|Cierre de sesion y revocacion|T-24.08|Revocacion backend
+RF-2.1|Registro de paciente|T-15;T-17;T-25.06|Registro y rol predeterminado
+RF-2.2|Busqueda de pacientes|T-02;T-13;T-25|Autorizacion y busqueda
+RF-2.3|Registro de pacientes|T-13;T-19|Creacion y validaciones
+RF-2.4|Edicion de pacientes|T-04;T-13;T-25.09|Persistencia
+RF-2.5|Consulta de pacientes|T-13;T-25.10|Consulta autorizada
+RF-2.6|Listado de usuarios|T-10;T-25.01|Administrador
+RF-2.7|Edicion y roles|T-10;T-22;T-25.02;T-25.03|Control de escritura
+RF-2.8|Eliminacion de usuarios|T-10;T-25.04|Permisos y persistencia
+RF-3.1|Creacion de examen|T-11;T-20;T-26|Creacion y validacion
+RF-3.2|Edicion de examen y documentos|T-11;T-26;T-27|Actualizacion documental parcialmente evaluada
+RF-3.3|Eliminacion logica|T-11.12;T-14.05;T-26.03;T-27.14|Confirmacion visual pendiente
+RF-4.1|Consulta de examenes propios|T-11;T-20;Selenium|Propiedad del paciente
+RF-4.2|Descarga de documentos|T-14;T-21;T-27|Propiedad, contenido y tiempo
+RF-4.3|Carga de formatos documentales|T-09;T-27|PDF DOC PPT JPG PNG
+RF-4.4|Almacenamiento y referencia|T-27|Separacion de storage pendiente
+RF-5.1|Auditoria de acciones criticas|T-04;T-23;T-28|Operaciones reales seleccionadas
+NFR-SEG-1|TLS obligatorio|T-29.01|Transporte local HTTP
+NFR-SEG-2|Hashing bcrypt|T-05;T-24.09|Formato y sal independiente
+NFR-SEG-3|Cifrado en reposo|T-29.02|Almacenamiento logico; cifrado fisico no verificado
+NFR-SEG-4|Autorizacion backend|T-01;T-10;T-11;T-13;T-14;T-22;T-25|Roles y permisos
+NFR-SEG-5|CSRF XSS SQL Injection y validacion|T-06;T-09;T-29|Cobertura parcial de controles
+NFR-SEG-6|Logs seguros|T-23;T-28;T-29.05|Autor, acceso y exposicion
+NFR-SEG-7|Respaldo y recuperacion|continuidad_eft.py|Simulacro; politica formal pendiente
+NFR-SEG-8|Proteccion de datos personales|T-02;T-05;T-25;T-27;T-29|Evidencia tecnica; no certificacion legal
+NFR-SEG-9|Sesion JWT|T-15;T-17;T-24|Vigencia y revocacion; refresh pendiente
+NFR-PERF-1|CRUD inferior a 300 ms|T-07;T-26;ejecutar_eft.py|Operaciones seleccionadas
+NFR-PERF-2|Carga principal inferior a 2 s|Selenium test_11|Perfil movil emulado
+NFR-PERF-3|200 usuarios concurrentes|ejecutar_eft.py --full|200 usuarios virtuales observados; 800 peticiones sin errores en etapa final; carga no sostenida
+NFR-USAB-1|Legibilidad contraste y controles|Selenium test_04;test_05;test_07|Contraste y usuarios mayores pendientes
+NFR-USAB-2|Flujos claros|Selenium test_02;test_08|Evaluacion parcial
+NFR-USAB-3|Ayuda y errores|Selenium test_09;test_ui.py|Ayuda y validaciones visibles
+NFR-USAB-4|Navegacion paciente-examen|T-11;T-20;T-08|Flujo visual completo pendiente
+NFR-DIS-1|Disponibilidad mensual 99.5%|continuidad_eft.py|No evaluado mensualmente
+NFR-DIS-2|Mantenimiento y migracion segura|continuidad_eft.py|Restauracion; migracion no evaluada
+NFR-COMPAT-1|Compatibilidad navegadores|test_eft_ui.py|Chrome y Firefox; versiones restantes pendientes
+NFR-COMPAT-2|Responsive|Selenium test_03|Tres tamanos de viewport
+RB-1|Paciente solo lectura|T-25;T-26;T-27|Control de escritura
+RB-2|Administrador CRUD completo|T-10;T-11;T-13;T-14|CRUD seleccionado
+RB-3|Medico consulta cualquier paciente|T-25.10|Dos fichas sinteticas

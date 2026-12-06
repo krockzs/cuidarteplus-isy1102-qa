@@ -78,13 +78,23 @@ describe('T-11 | Exámenes: consulta, autorización, CRUD',()=>{
    expect(r.status).toBe(400);
   }finally{await cleanPatient(p.id);}
  },18000);
- test('T-11.12 paciente no elimina exámenes; administrador elimina temporal',async()=>{
+ test('T-11.12 | RB-1 y RB-2 | Eliminacion logica por administrador',async()=>{
   const p=await createPatient();try{
    const eid=await createExam(p.id);
    expect((await request('DELETE',`/examenes/${eid}`,{token:await login('paciente')})).status).toBe(403);
    const removed=await request('DELETE',`/examenes/${eid}`,{token:await login('admin')});
    expect(removed.status).toBe(200);
-   const db=await query('SELECT id FROM examen_medico WHERE id=$1',[eid]);expect(db.rowCount).toBe(0);
+   const db=await query('SELECT id FROM examen_medico WHERE id=$1',[eid]);
+   const visible=await request('GET',`/examenes/${eid}`,{token:await login('admin')});
+   require('../helpers/evidence').record('T-11.12',{
+    http_eliminacion:removed.status,
+    registro_conservado:db.rowCount===1,
+    http_consulta_posterior:visible.status
+   });
+   expect({
+    conservado:db.rowCount===1,
+    oculto:visible.status===404
+   }).toEqual({conservado:true,oculto:true});
   }finally{await cleanPatient(p.id);}
  });
 });

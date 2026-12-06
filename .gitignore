@@ -22,3 +22,7 @@ BACKEND/uploads/**
 
 # Se conserva localmente, nunca en repositorios publicos
 /BACKEND/sql/dump-cuidarteplus.sql
+
+# Cache de herramientas QA
+**/__pycache__/
+.pytest_cache/

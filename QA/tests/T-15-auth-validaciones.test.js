@@ -21,18 +21,18 @@ describe('T-15 | Autenticación y validaciones',()=>{
   expect(r.status).toBe(400);
  });
  test('T-15.05 registro duplicado es rechazado',async()=>{
-  const r=await request('POST','/autenticacion/registro',{body:{nombre_usuario:'qa_admin',password:'SoloQA2026!',correo:'nuevo@qa.invalid'}});
+  const r=await request('POST','/autenticacion/registro',{body:{nombre_usuario:'qa_admin',password:'SoloQA2026!Ab',correo:'nuevo@qa.invalid'}});
   expect(r.status).toBe(400);
  });
  test('T-15.06 registro con correo inválido no crea cuenta',async()=>{
   const name='qa_amplia_'+suffix();
-  const r=await request('POST','/autenticacion/registro',{body:{nombre_usuario:name,password:'SoloQA2026!',correo:'sin-arroba'}});
+  const r=await request('POST','/autenticacion/registro',{body:{nombre_usuario:name,password:'SoloQA2026!Ab',correo:'sin-arroba'}});
   expect(r.status).toBe(400);
   const db=await query('SELECT id FROM usuarios WHERE nombre_usuario=$1',[name]);expect(db.rowCount).toBe(0);
  });
  test('T-15.07 registro correcto sin RUT genera cuenta de paciente',async()=>{
   const name='qa_amplia_'+suffix();try{
-   const r=await request('POST','/autenticacion/registro',{body:{nombre_usuario:name,password:'SoloQA2026!',correo:`${name}@qa.invalid`}});
+   const r=await request('POST','/autenticacion/registro',{body:{nombre_usuario:name,password:'SoloQA2026!Ab',correo:`${name}@qa.invalid`}});
    expect(r.status).toBe(201);
    const db=await query(`SELECT r.nombre FROM usuarios u JOIN usuario_roles ur ON u.id=ur.usuario_id
       JOIN roles r ON ur.rol_id=r.id WHERE u.nombre_usuario=$1`,[name]);
